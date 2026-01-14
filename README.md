@@ -49,20 +49,24 @@ Novas melhorias poderão ser adicionadas conforme minha evolução nos estudos.
 
 ## Como executa esse projeto?
 
-1. Clone o repositório:
-```git clone
+  1. Clone o repositório:
+```
+git clone
 
 https://github.com/seu-usuario/sistema-chamados.git
+```
+  2. Abra o projeto em uma IDE de sua preferência (A que eu usei foi Eclipse)
+
+  3. Execute a classe principal:
 
 ```
-2. Abra o projeto em uma IDE de sua preferência (A que eu usei foi Eclipse)
+java 
 
-3. Execute a classe principal:
+SistemaChamadosApplication.java
 
-```java
-SistemaChamadosApplication.java´´´
+```
 
-4. Acesse no navegador:
+  4. Acesse no navegador:
 
 `http://localhost:8080`
 
