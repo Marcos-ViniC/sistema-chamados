@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Chamados</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h2>Criar Chamado</h2>
+
+    <input id="titulo" placeholder="Título">
+    <br><br>
+
+    <textarea id="descricao" placeholder="Descrição"></textarea>
+    <br><br>
+
+    <select id="prioridade">
+        <option value="BAIXA">Baixa</option>
+        <option value="MEDIA" selected>Média</option>
+        <option value="ALTA">Alta</option>
+    </select>
+    <br><br>
+
+    <button onclick="criar()">Criar</button>
+
+    <hr>
+
+    <h2>Lista de Chamados</h2>
+    <ul id="lista"></ul>
+
+    <script>
+        function carregar() {
+            fetch("/chamados")
+                .then(res => res.json())
+                .then(dados => {
+                    const lista = document.getElementById("lista");
+                    lista.innerHTML = "";
+
+                    dados.forEach(c => {
+                        const li = document.createElement("li");
+
+                        li.innerHTML = `
+                            <strong>${c.titulo}</strong><br>
+                            <span>${c.descricao}</span><br>
+                            <small>Status: ${c.status} | Prioridade: ${c.prioridade}</small><br>
+                            <button onclick="fechar(${c.id})">Fechar</button>
+                        `;
+
+                        lista.appendChild(li);
+                    });
+                });
+        }
+
+        function criar() {
+            fetch("/chamados", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    titulo: document.getElementById("titulo").value,
+                    descricao: document.getElementById("descricao").value,
+                    prioridade: document.getElementById("prioridade").value
+                })
+            })
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(msg => alert(msg));
+                }
+
+               
+                document.getElementById("titulo").value = "";
+                document.getElementById("descricao").value = "";
+                document.getElementById("prioridade").value = "MEDIA";
+
+                carregar();
+            });
+        }
+
+        function fechar(id) {
+            fetch(`/chamados/${id}/fechar`, {
+                method: "PUT"
+            }).then(() => carregar());
+        }
+
+        // Carrega a lista ao abrir a página
+        carregar();
+    </script>
+
+</body>
+</html>
